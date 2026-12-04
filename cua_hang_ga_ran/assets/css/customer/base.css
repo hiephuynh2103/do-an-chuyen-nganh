@@ -1,0 +1,491 @@
+        /* ========== BASE / RESET ========== */
+        :root {
+            --bg: #f4f1ea;
+            --white: #fff;
+            --text: #171717;
+            --muted: #6b6b6b;
+            --gold: #c89a53;
+            --gold-dark: #a97d3f;
+            --line: rgba(0, 0, 0, .08);
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 1. ĐÃ CẬP NHẬT: Font mặc định toàn trang (Body text) là Be Vietnam Pro */
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* 2. ĐÃ CẬP NHẬT: Ép Font Inter cho các thẻ Tiêu đề, Nút bấm */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .explore-btn,
+        .order-btn,
+        .menu-all-btn,
+        .story-btn,
+        .brand-heading h2,
+        .promise-head h3,
+        .story-head h3,
+        .promise-item h4,
+        .story-card h4,
+        .founder-meta h3,
+        .menu-highlight-heading h2,
+        .menu-card h3,
+        .store-strip-title h3,
+        .logo-text-en {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 3. ĐÃ CẬP NHẬT: Class riêng cho chữ Hàn Quốc */
+        .text-kr {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .icon-sm {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ========== HEADER ========== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            max-width: 1920px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .header-right {
+            justify-content: flex-end;
+        }
+
+        .menu-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hamburger {
+            width: 18px;
+            height: 14px;
+            position: relative;
+            display: block;
+        }
+
+        .hamburger span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #222;
+            border-radius: 999px;
+        }
+
+        .hamburger span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger span:nth-child(2) {
+            top: 6px;
+        }
+
+        .hamburger span:nth-child(3) {
+            top: 12px;
+        }
+
+        .explore-btn,
+        .order-btn {
+            height: 46px;
+            padding: 0 24px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: .92rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .explore-btn {
+            border: 1.5px solid rgba(200, 154, 83, .55);
+            color: var(--gold-dark);
+            background: #fff;
+        }
+
+        .order-btn {
+            background: var(--gold);
+            color: #fff;
+            padding: 0 22px;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .location-link,
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: #5d5d5d;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .lang-switch {
+            gap: 6px;
+        }
+
+        /* ========== CUSTOMER DRAWER + AUTH CHIP ========== */
+        .customer-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(19, 12, 8, .42);
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s ease;
+        }
+
+        .customer-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(90vw, 360px);
+            height: 100vh;
+            background: linear-gradient(180deg, #fcfaf6 0%, #f5efe6 100%);
+            z-index: 1300;
+            transform: translateX(-100%);
+            transition: transform .28s ease;
+            box-shadow: 0 24px 48px rgba(24, 16, 11, .18);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        body.drawer-open .customer-drawer-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.drawer-open .customer-drawer {
+            transform: translateX(0);
+        }
+
+        .customer-drawer-head {
+            padding: 22px 20px 18px;
+            background: linear-gradient(135deg, #2b1a14 0%, #43281d 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customer-drawer-head::after {
+            content: "";
+            position: absolute;
+            right: -36px;
+            top: -36px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .customer-drawer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .customer-drawer-brand img {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .18);
+        }
+
+        .customer-drawer-brand strong {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: .03em;
+        }
+
+        .customer-drawer-brand span {
+            display: block;
+            margin-top: 4px;
+            font-family: 'Noto Sans KR', sans-serif;
+            color: rgba(255, 255, 255, .72);
+            font-size: .9rem;
+            letter-spacing: .18em;
+        }
+
+        .customer-drawer-close {
+            position: absolute;
+            right: 14px;
+            top: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .12);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .customer-drawer-body {
+            padding: 18px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .drawer-section-title {
+            font-family: 'Inter', sans-serif;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: #9a8469;
+            margin-bottom: 10px;
+            padding: 0 8px;
+        }
+
+        .drawer-nav {
+            display: grid;
+            gap: 8px;
+        }
+
+        .drawer-link {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 14px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, .72);
+            border: 1px solid rgba(36, 23, 18, .06);
+            color: #3d3029;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .drawer-link i {
+            width: 18px;
+            text-align: center;
+            color: #b88f48;
+        }
+
+        .drawer-link:hover,
+        .drawer-link.is-active {
+            background: linear-gradient(135deg, rgba(200, 154, 83, .16), rgba(169, 125, 63, .1));
+            color: #2a1f19;
+            transform: translateX(2px);
+        }
+
+        .drawer-account-card {
+            background: #fff;
+            border: 1px solid rgba(36, 23, 18, .06);
+            border-radius: 4px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(36, 23, 18, .05);
+        }
+
+        .drawer-account-name {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #241712;
+            margin-bottom: 4px;
+        }
+
+        .drawer-account-email {
+            color: #7c7068;
+            font-size: .92rem;
+            line-height: 1.6;
+        }
+
+        .drawer-account-actions {
+            display: grid;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .drawer-auth-btn,
+        .drawer-auth-btn-soft {
+            min-height: 44px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: .92rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .2s ease;
+        }
+
+        .drawer-auth-btn {
+            background: linear-gradient(135deg, #c89a53, #a97d3f);
+            color: #fff;
+            box-shadow: 0 12px 22px rgba(169, 125, 63, .18);
+        }
+
+        .drawer-auth-btn-soft {
+            background: #f5eee5;
+            color: #5f5147;
+            border: 1px solid rgba(36, 23, 18, .06);
+        }
+
+        .drawer-auth-btn:hover,
+        .drawer-auth-btn-soft:hover {
+            transform: translateY(-1px);
+        }
+
+        .header-auth-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid rgba(200, 154, 83, .38);
+            color: #7b6547;
+            font-size: .86rem;
+            font-weight: 700;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        @media (max-width: 860px) {
+
+            .header-right .location-link,
+            .header-right .lang-switch {
+                display: none;
+            }
+
+            .header-right .header-auth-chip {
+                display: none;
+            }
+
+            .header-inner {
+                padding: 0 14px;
+                gap: 10px;
+            }
+
+            .explore-btn {
+                padding: 0 16px;
+                height: 42px;
+                font-size: .82rem;
+                letter-spacing: .06em;
+            }
+
+            .order-btn {
+                height: 42px;
+                padding: 0 14px;
+                font-size: .8rem;
+            }
+
+            .logo-text-en {
+                font-size: 1.1rem !important;
+            }
+
+            .text-kr {
+                font-size: 14px !important;
+                letter-spacing: 2px !important;
+            }
+
+            .logo img {
+                width: 50px !important;
+                height: 50px !important;
+            }
+        }

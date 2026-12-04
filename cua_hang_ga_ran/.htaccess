@@ -1,0 +1,19 @@
+# Bật bộ máy viết lại URL
+RewriteEngine On
+
+# Đặt đường dẫn gốc của dự án (Sửa dòng này nếu bạn đổi tên thư mục)
+RewriteBase /cua_hang_ga_ran1/
+
+# --- 1. XỬ LÝ ĐẶC BIỆT CHO LINK 'ADMIN' ---
+# Dòng này ép buộc: Ai gõ "admin" thì chuyển về "index.php?page=admin"
+# [L] nghĩa là dừng lại, không chạy các dòng dưới nữa
+# [QSA] nghĩa là giữ lại các tham số phía sau (ví dụ admin?id=5)
+RewriteRule ^admin/?$ index.php?page=admin [L,QSA]
+
+# --- 2. XỬ LÝ CÁC LINK KHÁC (URL ĐẸP) ---
+# Nếu request KHÔNG phải là file thực tế (!-f)
+RewriteCond %{REQUEST_FILENAME} !-f
+# Và KHÔNG phải là thư mục thực tế (!-d)
+RewriteCond %{REQUEST_FILENAME} !-d
+# Thì chuyển tất cả về index.php?page=...
+RewriteRule ^(.*)$ index.php?page=$1 [L,QSA]

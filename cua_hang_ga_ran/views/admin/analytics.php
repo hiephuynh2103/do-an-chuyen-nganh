@@ -1,0 +1,32 @@
+<?php if(($_SESSION['is_admin']??false)!==true){http_response_code(403);exit;} ?>
+<link rel="stylesheet" href="assets/css/fnb-analytics.css">
+<div class="fa-page" id="fnb-analytics">
+ <header class="fa-heading"><div><span class="fa-eyebrow">HANEUL · BUSINESS INTELLIGENCE</span><h2>Hiểu dữ liệu. Chọn hành động.</h2><p>Phân tích từ kho dữ liệu PostgreSQL, tách biệt với database bán hàng.</p></div><a class="btn-outline" href="index.php?page=admin_pipeline">Giám sát pipeline</a></header>
+ <form id="fa-filter" class="fa-filter">
+  <label>Từ ngày<input type="date" name="start" id="fa-start" required></label><label>Đến ngày<input type="date" name="end" id="fa-end" required></label>
+  <label>Kênh bán<select name="channel"><option value="-1">Tất cả kênh</option><option value="1">Web</option><option value="2">POS</option><option value="0">Chưa xác định</option></select></label>
+  <label>Phạm vi dữ liệu<select name="kind"><option value="demo">Mô phỏng</option><option value="other">Chưa gắn nhãn demo</option><option value="all">Tất cả</option></select></label>
+  <button type="submit" class="btn" id="fa-apply">Áp dụng</button><label class="fa-auto"><input type="checkbox" id="fa-auto"> Tự làm mới 15 giây</label>
+ </form>
+ <div id="fa-error" class="fa-error" role="alert" hidden></div>
+ <div class="fa-scope"><span id="fa-scope-text">Đang tải dữ liệu…</span><span id="fa-watermark">Checkpoint: —</span></div>
+ <?php include __DIR__.'/business-assistant.php'; ?>
+ <nav class="fa-tabs" aria-label="Phân tích"><button type="button" data-tab="overview" class="active">Kinh doanh</button><button type="button" data-tab="customers">Khách hàng & RFM</button><button type="button" data-tab="cohorts">Cohort mua lại</button></nav>
+ <section id="fa-overview" class="fa-tab">
+  <div class="fa-kpis"><article><span>Doanh số món thuần</span><strong id="fa-sales">—</strong><small>Đơn hoàn thành · không gồm phí giao</small></article><article><span>Đơn hoàn thành</span><strong id="fa-completed">—</strong><small id="fa-total-note">Tổng đơn tiếp nhận: —</small></article><article><span>Giá trị đơn trung bình</span><strong id="fa-aov">—</strong><small>Doanh số món thuần / đơn hoàn thành</small></article><article><span>Khách mua ≥2 đơn trong kỳ</span><strong id="fa-repeat">—</strong><small>Loại khách vãng lai · đơn hoàn thành</small></article></div>
+  <div class="fa-grid"><section class="fa-panel fa-wide"><div class="fa-title"><h3>Doanh số theo ngày đặt hàng</h3><span>VND · đơn hoàn thành</span></div><div id="fa-trend" class="fa-trend"></div></section><section class="fa-panel"><div class="fa-title"><h3>Đóng góp theo kênh</h3></div><div id="fa-channels"></div><p id="fa-cancel-note" class="fa-note"></p></section></div>
+  <div class="fa-grid"><section class="fa-panel fa-wide"><div class="fa-title"><h3>10 món bán chạy</h3><span>Xếp theo số lượng</span></div><div class="fa-table"><table><thead><tr><th>Món / set</th><th>Danh mục</th><th>Số lượng</th><th>Doanh số dòng</th></tr></thead><tbody id="fa-products"></tbody></table></div><p class="fa-note">Doanh số dòng trước phân bổ giảm giá cấp đơn. Combo được tính một lần theo món bán.</p></section><section class="fa-panel"><div class="fa-title"><h3>Giờ có nhiều đơn</h3></div><div id="fa-hours" class="fa-hours"></div><p class="fa-note">Giờ đặt của đơn hoàn thành; chưa đo thời gian chế biến hay năng lực phục vụ.</p></section></div>
+  <section class="fa-panel"><div class="fa-title"><h3>Voucher trên đơn hoàn thành</h3><span>Không diễn giải là tác động nhân quả</span></div><div class="fa-table"><table><thead><tr><th>ID voucher nguồn</th><th>Số đơn</th><th>Tổng giảm giá</th><th>Giá trị đơn thuần TB</th></tr></thead><tbody id="fa-vouchers"></tbody></table></div></section>
+  <section class="fa-panel"><div class="fa-title"><h3>Gợi ý theo quy tắc</h3><span>Dựa trên số liệu đang lọc · chưa phải AI</span></div><div id="fa-actions" class="fa-actions"></div></section>
+ </section>
+ <section id="fa-customers" class="fa-tab" hidden>
+  <section class="fa-panel"><div class="fa-title"><h3>Phân nhóm hành vi mua hàng</h3><span id="fa-customer-count">—</span></div><div id="fa-segments" class="fa-segments"></div><p class="fa-note">RFM được tính từ đơn hoàn thành trong khoảng lọc. R là số ngày từ lần mua gần nhất đến ngày kết thúc; F là số đơn; M là tổng tiền món sau giảm giá. Không dùng khách vãng lai.</p></section>
+  <section class="fa-panel"><div class="fa-title"><h3>Danh sách khách theo RFM</h3><select id="fa-segment-filter"><option value="all">Tất cả nhóm</option></select></div><div class="fa-table"><table><thead><tr><th>ID khách nguồn</th><th>Lần mua cuối</th><th>R · ngày</th><th>F · đơn</th><th>M · VND</th><th>Điểm R/F/M</th><th>Nhóm</th></tr></thead><tbody id="fa-rfm"></tbody></table></div><p id="fa-rfm-limit" class="fa-note"></p></section>
+  <details class="fa-panel"><summary>Quy tắc chấm điểm và phân nhóm</summary><p class="fa-note">Đây là ngưỡng nghiệp vụ ban đầu, có thể hiệu chỉnh; không phải mô hình dự đoán.</p><p>R từ 5→1: ≤7 / ≤14 / ≤30 / ≤60 / &gt;60 ngày.<br>F từ 5→1: ≥15 / ≥8 / ≥4 / ≥2 / 1 đơn.<br>M từ 5→1: ≥5 triệu / ≥2 triệu / ≥1 triệu / ≥300 nghìn / thấp hơn.</p><p class="fa-note">Ưu tiên: cần tái kết nối (R&gt;60 ngày và F≥2); giá trị cao (điểm R,F,M≥4); mới mua gần đây (F=1, R≤30); thường xuyên (F≥4, R≤30); mua một lần (F=1); còn lại đang phát triển. Nhóm được tính, không lấy nhãn đã dùng trong generator.</p></details>
+ </section>
+ <section id="fa-cohorts" class="fa-tab" hidden><section class="fa-panel"><div class="fa-title"><h3>Khách quay lại theo tháng mua đầu</h3><span>M0 là tháng mua đầu</span></div><p class="fa-note">Cohort dựa trên lần mua hoàn thành đầu tiên trong lịch sử kho phù hợp bộ lọc kênh/loại dữ liệu. Chỉ lấy khách có lần mua đầu trong khoảng ngày đang chọn. Mỗi ô là % khách trong cohort có ít nhất một đơn hoàn thành ở tháng tương ứng; không yêu cầu quay lại liên tục.</p><div class="fa-table"><table><thead id="fa-cohort-head"></thead><tbody id="fa-cohort-body"></tbody></table></div><p class="fa-note">Ô “—” chưa đến kỳ quan sát, không phải 0%. Tháng cuối có thể chưa hoàn tất. Lịch sử kho thiếu sẽ làm tháng mua đầu bị giới hạn bởi dữ liệu đang có.</p></section></section>
+ <footer class="fa-footer">KPI dùng trạng thái hiện tại của đơn và ngày đặt hàng. Lịch sử phân loại món đang là Type 1. Dữ liệu mô phỏng dùng để kiểm thử hệ thống, không chứng minh hiệu quả kinh doanh thực tế.</footer>
+</div>
+<script src="assets/js/fnb-analytics.js" defer></script>
+
+<script src="assets/js/business-assistant.js" defer></script>
